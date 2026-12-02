@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediIn - Integrated Medical Platform</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="WhatsApp Image 2025-11-26 at 6.37.43 PM.jpeg" alt="MediIn Icon" class="logo-icon me-2">
+                <span class="fw-bold">MediIn</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#overview">Overview</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#benefits">Stakeholders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Key Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#system">System Flow</a></li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#loginModal">Sign In</button>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#signupModal">Create Account</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-center text-lg-start d-flex align-items-center" id="overview">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0 animate-slide-left">
+                    <h1 class="display-3 fw-bolder mb-3">The Integrated Medical Ecosystem.</h1>
+                    <p class="lead mb-4">MediIn connects patients, doctors, hospitals, and Pharma companies with seamless booking, specialized communication, and secure medical history management.</p>
+                    <div class="d-flex justify-content-center justify-content-lg-start">
+                        <button class="btn btn-primary btn-lg me-3" data-bs-toggle="modal" data-bs-target="#signupModal">Get Started <i class="fas fa-arrow-right ms-2"></i></button>
+                        <button class="btn btn-outline-secondary btn-lg" onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})">Explore Features</button>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src=" WhatsApp Image 2025-11-26 at 6.37.44 PM.jpeg" alt="MediIn Logo" class="img-fluid hero-logo animate-up">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-5 bg-light" id="benefits">
+        <div class="container text-center">
+            <h2 class="display-5 fw-bold mb-5">Built For Every Stakeholder</h2>
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 animate-fade" data-delay="0.0s">
+                    <div class="card benefit-card h-100 p-3">
+                        <div class="card-body">
+                            <i class="fas fa-user-injured icon-xl mb-3 text-primary"></i>
+                            <h5 class="card-title fw-bold">Patients</h5>
+                            <p class="card-text">Advanced search, instant booking, and secure, encrypted medical records.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 animate-fade" data-delay="0.1s">
+                    <div class="card benefit-card h-100 p-3">
+                        <div class="card-body">
+                            <i class="fas fa-user-md icon-xl mb-3 text-primary"></i>
+                            <h5 class="card-title fw-bold">Doctors</h5>
+                            <p class="card-text">Professional D2D chat, real-time notifications, and appointment management.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 animate-fade" data-delay="0.2s">
+                    <div class="card benefit-card h-100 p-3">
+                        <div class="card-body">
+                            <i class="fas fa-hospital-alt icon-xl mb-3 text-primary"></i>
+                            <h5 class="card-title fw-bold">Hospitals</h5>
+                            <p class="card-text">Manage departments, staff, capacity, and appointments through a dedicated dashboard.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 animate-fade" data-delay="0.3s">
+                    <div class="card benefit-card h-100 p-3">
+                        <div class="card-body">
+                            <i class="fas fa-flask icon-xl mb-3 text-primary"></i>
+                            <h5 class="card-title fw-bold">Pharma Companies</h5>
+                            <p class="card-text">Publish drug updates, research, and run professional events with full Admin review.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" id="features">
+        <div class="container">
+            <h2 class="display-5 fw-bold mb-5 text-center">Core & Specialized Features</h2>
+            
+            <div class="row align-items-center mb-5 feature-row animate-slide-left">
+                <div class="col-lg-6">
+                    <h3 class="fw-bold text-primary">Geo-Location Search & Instant Booking</h3>
+                    <p class="lead">Find the closest doctors and hospitals using device location. Interactive maps (Mapbox/Google Maps API) are displayed next to results, allowing for seamless booking through a Calendar Component without page reload.</p>
+                    <span class="badge bg-primary me-2">Maps API</span>
+                    <span class="badge bg-primary me-2">Calendar UI</span>
+                    <span class="badge bg-primary">Real-time Apointment</span>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <i class="fas fa-map-marked-alt feature-icon"></i>
+                </div>
+            </div>
+            
+            <div class="row align-items-center mb-5 feature-row animate-slide-right">
+                <div class="col-lg-6 order-lg-2">
+                    <h3 class="fw-bold text-primary">Doctor-to-Doctor (D2D) Real-time Chat</h3>
+                    <p class="lead">A high-quality, secure chat system for professionals. Supports file and medical image sharing and allows for the creation of specialized groups by expertise. Built on Socket.IO for reliability.</p>
+                    <span class="badge bg-primary me-2">Socket.IO</span>
+                    <span class="badge bg-primary me-2">Secure File Transfer</span>
+                    <span class="badge bg-primary">Professional Networking</span>
+                </div>
+                <div class="col-lg-6 order-lg-1 text-center">
+                    <i class="fas fa-comment-medical feature-icon"></i>
+                </div>
+            </div>
+            
+            <div class="row align-items-center feature-row animate-slide-left">
+                <div class="col-lg-6">
+                    <h3 class="fw-bold text-primary">Encrypted Medical History & Privacy Control</h3>
+                    <p class="lead">Your complete patient record (diagnoses, prescriptions, labs) is end-to-end encrypted. Access is strictly granted by the patient to their treating physician only, ensuring maximum security.</p>
+                    <span class="badge bg-primary me-2">Encryption</span>
+                    <span class="badge bg-primary me-2">Patient Consent</span>
+                    <span class="badge bg-primary">Max Security</span>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <i class="fas fa-shield-alt feature-icon"></i>
+                </div>
+            </div>
+
+            <div class="row align-items-center feature-row animate-slide-right mt-5">
+                <div class="col-lg-6 order-lg-2">
+                    <h3 class="fw-bold text-primary">Moderated & Interactive Posts Feed</h3>
+                    <p class="lead">An open Posts System for all users, where every single post is reviewed and approved by the Admin before publication. Features real-time Like & Comment updates (using React State) and sorting by engagement.</p>
+                    <span class="badge bg-primary me-2">Admin Review</span>
+                    <span class="badge bg-primary me-2">Real-time Feedback</span>
+                    <span class="badge bg-primary">Engagement Ranking</span>
+                </div>
+                <div class="col-lg-6 order-lg-1 text-center">
+                    <i class="fas fa-bullhorn feature-icon"></i>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-5 bg-light" id="system">
+        <div class="container">
+            <h2 class="display-5 fw-bold mb-5 text-center">Dynamic Dashboards: A Tailored Experience</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4 animate-fade" data-delay="0.0s">
+                    <div class="card dashboard-card h-100 p-3">
+                        <div class="card-body text-center">
+                            <i class="fas fa-notes-medical icon-lg mb-3"></i>
+                            <h5 class="card-title fw-bold text-primary">Patient Dashboard</h5>
+                            <p class="card-text">Medical History, Upcoming Appointments, Favorite Doctors, System Notifications.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4 animate-fade" data-delay="0.1s">
+                    <div class="card dashboard-card h-100 p-3">
+                        <div class="card-body text-center">
+                            <i class="fas fa-stethoscope icon-lg mb-3"></i>
+                            <h5 class="card-title fw-bold text-primary">Doctor Dashboard</h5>
+                            <p class="card-text">D2D Chat Access, Interaction Alerts, Pharma Content Feed, Appointment Acceptance/Rejection.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12 mb-4 animate-fade" data-delay="0.2s">
+                    <div class="card dashboard-card h-100 p-3">
+                        <div class="card-body text-center">
+                            <i class="fas fa-user-shield icon-lg mb-3"></i>
+                            <h5 class="card-title fw-bold text-primary">Admin Dashboard</h5>
+                            <p class="card-text">Crucial role: Mandatory Approval/Rejection of ALL new posts and content management.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2025 MediIn. All rights reserved. | Responsive Design, RTL Ready</p>
+            <div>
+                <a href="#" class="social-icon" title="Contact Email"><i class="fas fa-envelope"></i></a>
+                <a href="#" class="social-icon" title="Professional Network"><i class="fab fa-linkedin"></i></a> 
+                <a href="#" class="social-icon" title="Twitter"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold text-primary" id="loginModalLabel">Sign In to MediIn</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm"> <div class="mb-3">
+                            <label for="loginRole" class="form-label fw-bold">Select Your Role</label>
+                            <select class="form-select" id="loginRole" required>
+                                <option value="" disabled selected>Choose...</option>
+                                <option value="patient">Patient</option>
+                                <option value="doctor">Doctor</option>
+                                <option value="admin">Admin</option>
+                                <option value="hospital">Hospital</option>
+                                <option value="pharma">Pharma Company</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email or Phone</label>
+                            <input type="text" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold text-primary" id="signupModalLabel">Create Your MediIn Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="accountType" class="form-label fw-bold">Account Type</label>
+                            <select class="form-select" id="accountType" onchange="updateSignupForm()">
+                                <option value="patient" selected>Patient</option>
+                                <option value="doctor">Doctor</option>
+                                <option value="hospital">Hospital</option>
+                                <option value="pharma">Pharma Company</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="fullName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="emailOrPhone" class="form-label">Email or Phone</label>
+                            <input type="text" class="form-control" id="emailOrPhone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="signupPassword" required>
+                        </div>
+
+                        <div id="dynamicFields">
+                            </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 mt-3">Create Account & Verify (OTP)</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

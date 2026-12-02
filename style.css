@@ -1,0 +1,185 @@
+/* ============================================== */
+/* 1. Global Variables and Styling */
+/* ============================================== */
+:root {
+    --primary-color: #004D40; /* Dark Green - Professional */
+    --secondary-color: #00A99D; /* Medium Green - Accent */
+    --accent-color: #CCF5F5; /* Light Mint - Background Highlight */
+    --light-bg: #F8F9FA; /* Light Grayish-White */
+    --white-clean: #FFFFFF; /* Pure White */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--white-clean);
+}
+
+/* Customizing Bootstrap Colors */
+.btn-primary, .bg-primary, .badge.bg-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color) !important;
+    border-color: var(--secondary-color) !important;
+    transform: translateY(-2px); /* Slight lift on hover */
+    transition: transform 0.2s ease;
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+/* ============================================== */
+/* 2. Navbar & Logo */
+/* ============================================== */
+.navbar {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.logo-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 8px; 
+}
+
+.navbar-brand {
+    color: var(--primary-color) !important;
+    font-size: 1.6rem;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: var(--primary-color) !important;
+    margin-inline-end: 15px;
+}
+
+.nav-link:hover {
+    color: var(--secondary-color) !important;
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+
+/* ============================================== */
+/* 3. Hero Section */
+/* ============================================== */
+.hero-section {
+    min-height: 100vh;
+    padding-top: 100px;
+    background-color: var(--accent-color);
+    background-image: linear-gradient(135deg, var(--accent-color) 0%, var(--white-clean) 100%);
+    overflow: hidden; 
+}
+
+.hero-section h1 {
+    color: var(--primary-color);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.hero-logo {
+    max-width: 450px;
+    border-radius: 10px;
+}
+
+/* ============================================== */
+/* 4. Cards & Icons */
+/* ============================================== */
+.benefit-card, .dashboard-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.benefit-card:hover, .dashboard-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.icon-xl {
+    font-size: 3.5rem;
+    color: var(--secondary-color);
+}
+
+.icon-lg {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+}
+
+/* Feature Icons */
+.feature-icon {
+    font-size: 6rem;
+    color: var(--primary-color);
+    padding: 30px;
+    background-color: var(--accent-color);
+    border-radius: 50%;
+    box-shadow: 0 0 0 10px rgba(0, 77, 64, 0.1); /* Outer ring glow */
+}
+
+/* ============================================== */
+/* 5. Footer & Social Icons */
+/* ============================================== */
+footer {
+    background-color: var(--primary-color);
+    color: var(--white-clean);
+}
+
+.social-icon {
+    font-size: 1.8rem;
+    color: var(--white-clean);
+    margin: 0 12px;
+    transition: color 0.3s ease;
+}
+
+.social-icon:hover {
+    color: var(--secondary-color); /* Highlight on hover */
+}
+
+
+/* ============================================== */
+/* 6. Animations (Using CSS keyframes) */
+/* ============================================== */
+
+/* Fade-In and Slide-Right */
+@keyframes slideInFromLeft {
+    0% { opacity: 0; transform: translateX(-50px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Fade-In and Slide-Left */
+@keyframes slideInFromRight {
+    0% { opacity: 0; transform: translateX(50px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Fade-In Up */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/*
+   *** التعديل الهام هنا ***
+   سنقوم بتعيين الشفافية (opacity) ووضع الحركة (transform) إلى الحالة الافتراضية
+   فقط للعناصر التي ستشغلها الـ JS عند التمرير.
+   هذا يضمن أن العناصر تظهر دائماً حتى لو فشل الـ JS مؤقتاً.
+*/
+.animate-slide-left, .animate-slide-right, .animate-up, .animate-fade {
+    /* هذه السطور هي التعديل: لن نجعلها مختفية تماماً بالـ CSS */
+    transition: opacity 0.5s ease, transform 0.8s ease;
+    opacity: 1; /* يجب أن تكون مرئية افتراضياً */
+}
+
+/* إنشاء فئة جديدة (animated) نضيفها بالـ JS لتشغيل الرسوم */
+.animated.animate-slide-left { animation: slideInFromLeft 1s ease-out forwards; }
+.animated.animate-slide-right { animation: slideInFromRight 1s ease-out forwards; }
+.animated.animate-up { animation: fadeInUp 0.8s ease-out forwards; }
+.animated.animate-fade { animation: fadeInUp 0.8s ease-out forwards; }
+
+/* إعداد العناصر للحالة الأولية (قبل تشغيل الحركة) */
+.animate-slide-left { transform: translateX(-50px); opacity: 0; }
+.animate-slide-right { transform: translateX(50px); opacity: 0; }
+.animate-up, .animate-fade { transform: translateY(20px); opacity: 0; }
